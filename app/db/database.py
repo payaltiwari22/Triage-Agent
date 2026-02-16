@@ -1,9 +1,13 @@
-from motor.motor_asyncio import AsyncIOMotorClient
-from datetime import datetime
 import os
+from motor.motor_asyncio import AsyncIOMotorClient
+from dotenv import load_dotenv
 
-MONGO_URL = "your_mongodb_connection_string_here"
+load_dotenv()
+
+MONGO_URL = os.getenv("MONGO_URL")
+DATABASE_NAME = os.getenv("DATABASE_NAME")
 
 client = AsyncIOMotorClient(MONGO_URL)
-database = client["donation_triage_db"]
+database = client[DATABASE_NAME]
+
 ticket_collection = database["tickets"]
