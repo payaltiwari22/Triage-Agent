@@ -3,4 +3,4 @@ langchain-google-genai
 python-dotenv
 pydantic
 pymongo
-motor
+bcrypt
