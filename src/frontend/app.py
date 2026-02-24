@@ -1,3 +1,11 @@
+import sys
+import os
+
+# Add the project root directory to the Python path
+root_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if root_dir not in sys.path:
+    sys.path.append(root_dir)
+
 import streamlit as st
 from src.agents.triage_agent import triage_agent
 from src.services.db_service import db_service
@@ -92,6 +100,7 @@ if not st.session_state.authenticated:
                 if user_service.verify_user(login_email, login_password):
                     st.session_state.authenticated = True
                     st.session_state.user_email = login_email
+                    st.session_state.messages = [] # Clear messages on login
                     st.rerun()
                 else:
                     st.error("Invalid email or password.")
@@ -125,6 +134,7 @@ else:
     if st.sidebar.button("Log Out"):
         st.session_state.authenticated = False
         st.session_state.user_email = ""
+        st.session_state.messages = [] # Clear messages on logout
         st.rerun()
 
     # --- Chat Interface ---
